@@ -28,6 +28,14 @@ RAW_DATA_DIR = os.path.join("data", "raw")
 
 def generate_customers(n_customers: int, seed: int = 42) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
+    # Anchor signup_date generation to a single reference point, truncated to
+    # day precision. Previously this called datetime.now() fresh inside the
+    # per-row list comprehension below - since that's real wall-clock time
+    # (not seeded), two calls made milliseconds apart (e.g. in a
+    # reproducibility test) produced different signup_date values even with
+    # an identical seed. Computing it once, and dropping time-of-day, makes
+    # output reproducible for repeated calls within the same day.
+    reference_now = datetime.combine(datetime.now().date(), datetime.min.time())
 
     customer_ids = [f"CUST-{i:06d}" for i in range(1, n_customers + 1)]
 
@@ -87,7 +95,7 @@ def generate_customers(n_customers: int, seed: int = 42) -> pd.DataFrame:
     churn_label = np.where(churn == 1, "Yes", "No")
 
     signup_date = [
-        (datetime.now() - timedelta(days=int(t * 30 + rng.integers(0, 29))))
+        (reference_now - timedelta(days=int(t * 30 + rng.integers(0, 29))))
         for t in tenure_months
     ]
 
