@@ -1,0 +1,31 @@
+version: "3.9"
+
+services:
+  clouddata-pulse:
+    build: .
+    container_name: clouddata-pulse-app
+    ports:
+      - "8501:8501"
+    env_file:
+      - config/.env
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    restart: unless-stopped
+
+  # Optional: real Postgres warehouse for database_schemas.sql
+  postgres:
+    image: postgres:16-alpine
+    container_name: clouddata-pulse-db
+    environment:
+      POSTGRES_DB: clouddata_pulse
+      POSTGRES_USER: cdp_user
+      POSTGRES_PASSWORD: cdp_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./src/database_schemas.sql:/docker-entrypoint-initdb.d/schema.sql
+
+volumes:
+  pg_data:

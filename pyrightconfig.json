@@ -1,0 +1,6 @@
+{
+  "include": ["src", "streamlit_app", "tests"],
+  "extraPaths": ["./src"],
+  "reportMissingImports": "warning",
+  "pythonVersion": "3.10"
+}

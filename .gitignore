@@ -1,0 +1,30 @@
+# Secrets - never commit real credentials
+config/.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+venv/
+.venv/
+env/
+
+# Generated data & model artifacts
+data/raw/*.csv
+data/processed/*.parquet
+models/*.joblib
+
+# Logs
+logs/
+*.log
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/

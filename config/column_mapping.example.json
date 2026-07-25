@@ -1,0 +1,14 @@
+{
+  "_comment": "Map YOUR source CSV's column names (left) to CloudData-Pulse's expected names (right). Copy this file to config/column_mapping.json and edit. Only include columns that need renaming - anything already matching the target name can be omitted.",
+
+  "acct_id": "customer_id",
+  "months_active": "tenure_months",
+  "mrr": "monthly_charges",
+  "ltv_charges": "total_charges",
+  "contract_type": "contract",
+  "churned": "churn",
+  "signup_dt": "signup_date",
+  "support_ticket_count": "num_support_tickets",
+  "csat_score": "satisfaction_score",
+  "avg_usage_gb": "avg_monthly_usage_gb"
+}
